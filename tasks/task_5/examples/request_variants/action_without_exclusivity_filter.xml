@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Обычный запрос без фильтра эксклюзивности (поведение не меняется) -->
+<GetContentList>
+  <contentType>all</contentType>
+  <genreValue>Action</genreValue>
+</GetContentList>

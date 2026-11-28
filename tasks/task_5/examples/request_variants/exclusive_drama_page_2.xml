@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Эксклюзивные драмы с пагинацией -->
+<GetContentList>
+  <contentType>film</contentType>
+  <genreValue>Drama</genreValue>
+  <exclusiveOnly>true</exclusiveOnly>
+  <page>2</page>
+  <pageSize>10</pageSize>
+</GetContentList>

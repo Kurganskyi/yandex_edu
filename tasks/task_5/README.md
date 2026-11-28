@@ -54,7 +54,7 @@
 ## Acceptance Criteria
 
 - [x] Запрос с exclusiveOnly=true возвращает только exclusive=true - см. [примеры](examples/)
-- [x] Комбинации фильтров (тип/жанр/эксклюзивность) отрабатывают корректно - см. [request_variants.xml](examples/request_variants.xml)
+- [x] Комбинации фильтров (тип/жанр/эксклюзивность) отрабатывают корректно - см. [варианты запросов](examples/request_variants/)
 - [x] Схемы XSD валидны; автотесты на фильтр проходят - см. [XSD схемы](xsd/)
 - [x] Приложены примеры Request/Response - см. [examples/](examples/)
 
@@ -80,7 +80,7 @@ task_5/
 └── examples/
     ├── [request_example.xml](examples/request_example.xml)           # Пример запроса
     ├── [response_example.xml](examples/response_example.xml)         # Пример ответа
-    └── [request_variants.xml](examples/request_variants.xml)         # Различные варианты запросов
+    └── [варианты запросов](examples/request_variants/)         # Различные варианты запросов
 ```
 
 > **Быстрый доступ:** [XSD схемы](xsd/) | [Примеры](examples/) | [Документация](docs/) | [План реализации](IMPLEMENTATION_PLAN.md)
@@ -136,7 +136,7 @@ task_5/
 - [x] [Диаграммы последовательности](SEQUENCE_DIAGRAM.md)
 - [x] [План реализации](IMPLEMENTATION_PLAN.md)
 - [x] [Тикет для разработчика](DEVELOPER_TICKET.md)
-- [x] [Примеры запросов/ответов](examples/) - [request_example.xml](examples/request_example.xml), [response_example.xml](examples/response_example.xml), [request_variants.xml](examples/request_variants.xml)
+- [x] [Примеры запросов/ответов](examples/) - [request_example.xml](examples/request_example.xml), [response_example.xml](examples/response_example.xml), [варианты запросов](examples/request_variants/)
 - [x] [Полная документация](docs/) - [task_description.md](docs/task_description.md), [API_ANALYSIS.md](API_ANALYSIS.md), [ARCHITECTURE_ANALYSIS.md](ARCHITECTURE_ANALYSIS.md)
 - [x] [Краткое описание задания](ASSIGNMENT_SUMMARY.md)
 

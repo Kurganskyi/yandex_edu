@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Все эксклюзивные сериалы -->
+<GetContentList>
+  <contentType>series</contentType>
+  <exclusiveOnly>true</exclusiveOnly>
+</GetContentList>

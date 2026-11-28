@@ -14,7 +14,7 @@ task_5/
 └── examples/
     ├── request_example.xml             # Базовый пример запроса
     ├── response_example.xml            # Пример ответа с данными
-    └── request_variants.xml            # Различные варианты запросов
+    └── request_variants/            # Различные варианты запросов
 ```
 
 ## 🔧 Что было исправлено

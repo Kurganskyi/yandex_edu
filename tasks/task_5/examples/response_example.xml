@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Пример ответа: список эксклюзивных фильмов -->
+<!-- Пример ответа: список эксклюзивных фильмов и сериалов -->
 <GetContentListResponse>
   <total>57</total>
   <page>1</page>
@@ -59,28 +59,11 @@
       
       <details>
         <yearOfIssue>2015</yearOfIssue>
-        <episodesCount>4</episodesCount>
         <country>Индонезия</country>
         <ageRate>6+</ageRate>
       </details>
-      
-      <language>
-        <original>
-          <originalValue>бахаса</originalValue>
-        </original>
-        <sound>
-          <soundValue>русский</soundValue>
-          <soundValue>английский</soundValue>
-        </sound>
-        <subtitle>
-          <subtitleValue>русский</subtitleValue>
-          <subtitleValue>английский</subtitleValue>
-          <subtitleValue>бахаса</subtitleValue>
-        </subtitle>
-      </language>
-      
+
       <rating>9.4</rating>
-      <favorites>true</favorites>
     </content>
   </contentList>
 </GetContentListResponse>
