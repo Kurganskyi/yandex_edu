@@ -25,6 +25,10 @@
 
 ### Часть 1: Разработка требований и моделирование
 
+[Требования и модели на Google Диске · версия 3.0](https://drive.google.com/drive/folders/1EfHg0xR2sp_XyUFj8w_Zu7slC-_B2eNr?usp=sharing) · [Задание в Практикуме](https://practicum.yandex.ru/learn/systems-analyst/courses/bd0c3f96-449c-431a-b062-e98f94fdbe34/sprints/452889/topics/1a4c1ca2-ae2f-4a30-b9d6-4216f9393004/lessons/3f25c392-5d38-4eeb-846c-e4b96a5efd0b/)
+
+Ранние версии первой части на Google Диске — [1.0 от 3 ноября](https://drive.google.com/drive/folders/1ZzH11BqEgNKIcQixfPGoqtZHWwIeEvs3) и [2.0 от 9 ноября](https://drive.google.com/drive/folders/1UfmAR7pWszZq6olNnxMXWSPJ7WyvSaxn).
+
 Документация первой части находится в папке `docs/`:
 
 ```
@@ -73,6 +77,8 @@ docs/
 ```
 
 ### Часть 2: Прототип и тестирование
+
+[Прототип, ПМИ и видеозащита на Google Диске · версия 4.0](https://drive.google.com/drive/folders/1Dm2t0rWeFC7hJKhBzIvFx7Dpm5zGZk3J?usp=sharing) · [Задание в Практикуме](https://practicum.yandex.ru/learn/systems-analyst/courses/bd0c3f96-449c-431a-b062-e98f94fdbe34/sprints/452889/topics/c644dd46-f76c-40e7-b6aa-013cc3d9dd12/lessons/fbecfbd0-d93c-4d05-9006-90a180ee7580/)
 
 Документация второй части находится в папке `Дипломный проект_Курганский_3.0 от 09.11.25/`:
 

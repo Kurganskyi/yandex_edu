@@ -10,6 +10,8 @@
 
 ## Материалы кейса
 
+[Доска проекта «Вита» в Miro](https://miro.com/app/board/uXjVJabhNMk=/) · [Задание в Практикуме](https://practicum.yandex.ru/learn/systems-analyst/courses/3af25e31-42f4-4ce4-bb16-0f0a663d8c09/sprints/452870/topics/f0b1512c-1332-400b-b3ee-9583906d7dc3/lessons/b29232ad-75b3-454d-b292-7f7a360e8a8c/)
+
 | Материал | Содержание |
 | --- | --- |
 | [Карта пользовательских историй](docs/user-story-map.md) | Цели, активности, задачи и 45 историй с приоритетами. |

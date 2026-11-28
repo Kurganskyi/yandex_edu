@@ -14,6 +14,8 @@ GET /content/list?type=film&sortBy=criticsRating&direction=asc
 
 ## Материалы проекта
 
+[Постановка задачи на разработку в Google Docs](https://docs.google.com/document/d/1G6EMfTNZwwdXFae3-dzibi2gHi38Kfk2yAEIrXaJQVg/edit?tab=t.0) · [Задание в Практикуме](https://practicum.yandex.ru/learn/systems-analyst/courses/437301fc-a44f-4bfd-9fb9-54dc951b4889/sprints/452880/topics/331f3622-f39a-4fa8-a758-e032baa8a3f8/lessons/27b68e88-8cba-41a4-adf9-019f6ed7cf78/)
+
 | Материал | Содержание |
 | --- | --- |
 | [Постановка задачи](development_task.md) | Пользовательский сценарий и изменения для трёх API. |
