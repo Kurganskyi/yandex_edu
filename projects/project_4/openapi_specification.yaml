@@ -91,7 +91,7 @@ paths:
                           yearOfIssue:
                             type: string
                             description: год производства
-                            example: 2007
+                            example: '2007'
                           duration:
                             type: integer
                             description: продолжительность (в минутах)
@@ -141,11 +141,12 @@ paths:
                             description: актрёры озвучки
                             items: 
                               type: string
-                              example: null
                     rating:
-                      type: integer
+                      type: number
                       description: рейтинг пользователей
                       example: 6.5
+                    criticsRating:
+                      $ref: '#/components/schemas/CriticsRating'
         '400':
           description: bad input parameter
         '404':
@@ -241,7 +242,7 @@ paths:
                           yearOfIssue:
                             type: string
                             description: год производства
-                            example: 2007
+                            example: '2007'
                           duration:
                             type: integer
                             description: продолжительность (в минутах)
@@ -295,11 +296,12 @@ paths:
                             description: актрёры озвучки
                             items: 
                               type: string
-                              example: null
                     rating:
-                      type: integer
+                      type: number
                       description: рейтинг пользователей
                       example: 6.5
+                    criticsRating:
+                      $ref: '#/components/schemas/CriticsRating'
         '400':
           description: bad input parameter
         '404':
@@ -379,9 +381,11 @@ paths:
                       description: рекомендация
                       example: true
                     rating:
-                      type: integer
+                      type: number
                       description: рейтинг пользователей
                       example: 6.5
+                    criticsRating:
+                      $ref: '#/components/schemas/CriticsRating'
         '400':
           description: bad input parameter
         '404':
@@ -477,7 +481,7 @@ paths:
                         yearOfIssue:
                                   type: string
                                   description: год выпуска
-                                  example: 2007
+                                  example: '2007'
                         episodesCount:
                                   type: integer
                                   description: количество эпизодов
@@ -513,9 +517,11 @@ paths:
                             type: string
                             example: русский, английский, турецкий
                     rating:
-                      type: integer
+                      type: number
                       description: рейтинг пользователей
                       example: 6.5
+                    criticsRating:
+                      $ref: '#/components/schemas/CriticsRating'
           '400':
             description: bad input parameter
           '404':
@@ -532,7 +538,12 @@ paths:
       summary: Список всех фильмов и сериалов на платформе
       operationId: contentList
       description: |
-        Список всех фильмов и сериалов на платформе
+        Возвращает список фильмов и сериалов. Существующий фильтр по типу
+        применяется перед сортировкой. Если sortBy не указан, сохраняется
+        прежний порядок выдачи.
+
+        При sortBy=criticsRating элементы без поля criticsRating и элементы
+        со значением null располагаются в конце при любом направлении сортировки.
       parameters:
         - in: query
           name: type
@@ -548,6 +559,27 @@ paths:
 #         required: false
 #         schema:
 #           type: string
+        - in: query
+          name: sortBy
+          description: >
+            Поле сортировки. rating — рейтинг зрителей,
+            criticsRating — рейтинг кинокритиков.
+          required: false
+          schema:
+            type: string
+            enum: [rating, criticsRating]
+          example: criticsRating
+        - in: query
+          name: direction
+          description: >
+            Направление сортировки по выбранному полю.
+            asc — по возрастанию, desc — по убыванию.
+          required: false
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+          example: desc
       responses:
         '200':
           description: список контента на платформе
@@ -613,18 +645,24 @@ paths:
                       type: object
                       required:
                           - yearOfIssue
-                          - duration
                           - country
                           - ageRate
+                      anyOf:
+                        - required: [duration]
+                        - required: [episodesCount]
                       properties:
                           yearOfIssue:
                             type: string
                             description: год производства
-                            example: 2007
+                            example: '2007'
                           duration:
                             type: integer
                             description: продолжительность (в минутах)
                             example: 159
+                          episodesCount:
+                            type: integer
+                            description: количество эпизодов
+                            example: 4
                           country:
                             type: array
                             description: страна производства
@@ -670,15 +708,78 @@ paths:
                             description: актрёры озвучки
                             items: 
                               type: string
-                              example: null
                     rating:
-                      type: integer
+                      type: number
                       description: рейтинг пользователей
                       example: 6.5
+                    criticsRating:
+                      $ref: '#/components/schemas/CriticsRating'
+              examples:
+                criticsRatingDescending:
+                  summary: Сортировка по убыванию рейтинга кинокритиков
+                  value:
+                    - id: 201
+                      type: serie
+                      title: Индийский океан и я
+                      description: Погрузитесь в веселые приключения на берегу Индийского океана, где дети вместе с местными
+                        животными учатся ценить природу и дружбу.
+                      imageUrl: https://otium.imagestorage.ru/IndianOcean&I.img
+                      previewUrl: https://otium.previewstorage.ru/IndianOcean&I.mov
+                      recordUrl: https://otium.recordstorage.ru/IndianOcean&I.mov
+                      genre:
+                      - kids
+                      recommended: false
+                      details:
+                        yearOfIssue: '2015'
+                        episodesCount: 4
+                        country:
+                        - Индонезия
+                        ageRate: 6+
+                      rating: 9.5
+                      criticsRating: 8.4
+                    - id: 101
+                      type: film
+                      title: Хосэ Каньон
+                      description: Хосэ Каньон — добрый и открытый парень — устроился в офис электриком и рассказывает коллегам
+                        историю своей необыкновенной жизни.
+                      imageUrl: https://otium.imagestorage.ru/JoseCanyon.img
+                      previewUrl: https://otium.previewstorage.ru/JoseCanyon.mov
+                      recordUrl: https://otium.recordstorage.ru/JoseCanyon.mov
+                      genre:
+                      - comedy
+                      recommended: true
+                      details:
+                        yearOfIssue: '1995'
+                        duration: 152
+                        country:
+                        - США
+                        ageRate: 16+
+                      rating: 9.4
+                      criticsRating: 7.4
+                    - id: 104
+                      type: film
+                      title: Ребус Атлантиды
+                      description: Археолог пытается раскрыть тайну Атлантиды.
+                      imageUrl: https://otium.imagestorage.ru/RebusOfAtlantida.img
+                      previewUrl: https://otium.previewstorage.ru/RebusOfAtlantida.mov
+                      recordUrl: https://otium.recordstorage.ru/RebusOfAtlantida.mov
+                      genre:
+                      - thriller
+                      recommended: false
+                      details:
+                        yearOfIssue: '2007'
+                        duration: 159
+                        country:
+                        - Великобритания
+                        ageRate: 12+
+                      rating: 6.5
+                      criticsRating: null
         '400':
-          description: bad input parameter
+          description: Некорректный входной параметр, в том числе sortBy или direction
         '404':
           description: not found
+        '422':
+          description: Некорректное значение параметра сортировки
         '500':
           description: internal server error
         '502':
@@ -842,3 +943,15 @@ paths:
           description: internal server error
         '502':
           description: bad gateway
+
+components:
+  schemas:
+    CriticsRating:
+      type: number
+      nullable: true
+      minimum: 0
+      maximum: 10
+      description: >
+        Рейтинг кинокритиков от 0 до 10. Если оценки нет,
+        поле может отсутствовать или иметь значение null.
+      example: 7.4
